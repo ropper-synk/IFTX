@@ -6,25 +6,52 @@ import Login from "./pages/Login.js";
 import Signup from "./pages/Signup.js";
 import Navbar from "./components/Navbar.js";
 import Footer from "./components/Footer.js";
+import ProductDetail from "./pages/ProductDetail.js";
 
 function App() {
   return (
-    <Router> {/* ✅ Only one Router in entire app */}
+    <Router>
+      {/* For Landing page without Navbar/Footer */}
       <Routes>
-        {/* Landing page without Navbar/Footer */}
         <Route path="/" element={<Landing />} />
 
-        {/* All other pages with Navbar/Footer */}
+        {/* Pages with Navbar/Footer */}
         <Route
-          path="/*"
+          path="/home"
           element={
             <>
               <Navbar />
-              <Routes>
-                <Route path="home" element={<Home />} />
-                <Route path="login" element={<Login />} />
-                <Route path="signup" element={<Signup />} />
-              </Routes>
+              <Home />
+              <Footer />
+            </>
+          }
+        />
+        <Route
+          path="/login"
+          element={
+            <>
+              <Navbar />
+              <Login />
+              <Footer />
+            </>
+          }
+        />
+        <Route
+          path="/signup"
+          element={
+            <>
+              <Navbar />
+              <Signup />
+              <Footer />
+            </>
+          }
+        />
+        <Route
+          path="/product/:id"
+          element={
+            <>
+              <Navbar />
+              <ProductDetail />
               <Footer />
             </>
           }
@@ -41,49 +68,6 @@ export default App;
 
 
 
-// import React from "react";
-// import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-// import Landing from "./pages/Landing.js";
-// import Home from "./pages/Home.js";
-// import Login from "./pages/Login.js";
-// import Signup from "./pages/Signup.js";
-// import Navbar from "./components/Navbar.js";
-// import Footer from "./components/Footer.js";
-
-// function App() {
-//   return (
-//     <Router>
-//       <Routes>
-//         <Route path="/" element={<Landing />} />
-//         <Route
-//           path="/*"
-//           element={
-//             <>
-//               <Navbar />
-//               <Routes>
-//                 <Route path="/home" element={<Home />} />
-//                 <Route path="/login" element={<Login />} />
-//                 <Route path="/signup" element={<Signup />} />
-//               </Routes>
-//               <Footer />
-//             </>
-//           }
-//         />
-//       </Routes>
-//     </Router>
-//   );
-// }
-
-// export default App;
-
-
-
-
-
-
-
-
-
 
 
 
@@ -99,22 +83,29 @@ export default App;
 // import Signup from "./pages/Signup.js";
 // import Navbar from "./components/Navbar.js";
 // import Footer from "./components/Footer.js";
+// import ProductDetail from "./pages/ProductDetail.js";
 
 // function App() {
 //   return (
-//     <Router>
-//       {/* Render Navbar/Footer only for pages you want */}
+//     <Router> {/* ✅ Only one Router in entire app */}
 //       <Routes>
+//         <Route path="/product/:id" element={<ProductDetail />} />
+
+//         {/* Landing page without Navbar/Footer */}
 //         <Route path="/" element={<Landing />} />
+
+//         {/* All other pages with Navbar/Footer */}
 //         <Route
 //           path="/*"
 //           element={
 //             <>
 //               <Navbar />
 //               <Routes>
-//                 <Route path="/home" element={<Home />} />
-//                 <Route path="/login" element={<Login />} />
-//                 <Route path="/signup" element={<Signup />} />
+//                 {/* below added Product id routes */}
+//                 <Route path="/product/:id" element={<ProductDetail />} />
+//                 <Route path="home" element={<Home />} />
+//                 <Route path="login" element={<Login />} />
+//                 <Route path="signup" element={<Signup />} />
 //               </Routes>
 //               <Footer />
 //             </>
@@ -127,33 +118,3 @@ export default App;
 
 // export default App;
 
-
-
-
-
-
-
-
-// import React from "react";
-// import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-// import Navbar from "./components/Navbar.js";
-// import Footer from "./components/Footer.js";
-// import Home from "./pages/Home.js";
-// import Login from "./pages/Login.js";
-// import Signup from "./pages/Signup.js";
-
-// function App() {
-//   return (
-//     <Router>
-//       <Navbar />
-//       <Routes>
-//         <Route path="/" element={<Home />} />
-//         <Route path="/login" element={<Login />} />
-//         <Route path="/signup" element={<Signup />} />
-//       </Routes>
-//       <Footer />
-//     </Router>
-//   );
-// }
-
-// export default App;
