@@ -1,0 +1,88 @@
+Got it 👍 Since you want me to first generate a **proper prompt** for your project idea, here’s a clean and detailed one you can use to guide development (or feed into me step by step later):
+
+---
+
+### 🚀 Prompt for Project Development: **IFTX Product Sale Website**
+
+**Project Name:** IFTX
+
+**Objective:**
+Build a secure product-sale website with **React.js (frontend)**, **Spring Boot (backend)**, and **MySQL (database)**. The website should support **2–3 products initially**, with scalability for more. It must include **authentication**, **admin management**, and **product purchase options**.
+
+---
+
+### 🔑 Features
+
+#### 1. **Frontend (React.js)**
+
+* Responsive UI for product display and purchase.
+* Pages:
+
+  * Home Page → Show all products with details (image, description, price).
+  * Product Detail Page → Single product with “Buy Now” / “Add to Cart”.
+  * Login/Signup Page (JWT/secure auth).
+  * User Dashboard (orders list, profile settings).
+* Client-side validation for forms.
+
+#### 2. **Backend (Spring Boot)**
+
+* RESTful APIs for:
+
+  * User Authentication (JWT-based: login, signup, logout).
+  * Product Management (CRUD: add, edit, delete, view).
+  * Order Management (place order, view order history).
+* Role-based access control:
+
+  * **Admin** → Manage products and view orders.
+  * **User** → Browse and buy products.
+* Secure password hashing (BCrypt).
+* Validation and exception handling.
+
+#### 3. **Database (MySQL)**
+
+* Tables:
+
+  * **users** → id, username, password, role.
+  * **products** → id, name, description, price, stock, image\_url.
+  * **orders** → id, user\_id, product\_id, quantity, status, date.
+* Relationships:
+
+  * User ↔ Orders → One-to-Many
+  * Product ↔ Orders → Many-to-Many
+
+#### 4. **Authentication & Security**
+
+* JWT-based authentication.
+* Passwords stored with hashing.
+* Role-based authorization for Admin/User.
+* API secured (no unauthorized product modifications).
+
+#### 5. **Admin Section**
+
+* Add/Edit/Delete products.
+* View all user orders.
+* Dashboard with analytics (optional).
+
+#### 6. **Client Section**
+
+* Register/login securely.
+* Browse products.
+* Buy products (simple checkout with cash-on-delivery simulation).
+* View purchase history.
+
+---
+
+### ⚙️ Tech Stack
+
+* **Frontend:** React.js, Axios, React Router, TailwindCSS/Bootstrap.
+* **Backend:** Spring Boot, Spring Security, JWT.
+* **Database:** MySQL.
+* **Build Tools:** Maven/Gradle.
+* **Other:** Docker (optional for deployment).
+
+---
+
+👉 This prompt is now ready. Next, I can break it into **step-by-step implementation** for you (setup → frontend → backend → database → integration → security → testing).
+
+Do you want me to **start from scratch with folder structure + installation setup** (like I did for your *Sakhi* project), or directly begin with **backend Spring Boot API structure**?
+    
